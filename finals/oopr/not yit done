@@ -1,12 +1,14 @@
 public class Main {
     public static void main(String[] args) {
         Car p1 = new Car("ABC-123", 3);
-        Motorcycle p2 = new Motorcycle("XYZ-789", 4);
-        Van p3 = new Van("LMN-456", 2);
+        Motorcycle p2 = new Motorcycle("XYZ-789", 3);
+        Van p3 = new Van("LMN-456", 3);
 
-        System.out.printf("Car (%s) - %d days: %.2f%n", p1.getPlateNumber(), p1.getRentalDays(), p1.calculateRentalCost());
-        System.out.printf("Motorcycle (%s) - %d days: %.2f%n", p2.getPlateNumber(), p2.getRentalDays(), p2.calculateRentalCost());
-        System.out.printf("Van (%s) - %d days: %.2f%n", p3.getPlateNumber(), p3.getRentalDays(), p3.calculateRentalCost());
+        System.out.println("Three days each:");
+        System.out.printf("Car PHP %.2f%n", p1.calculateRentalCost());
+        System.out.printf("Motorcycle PHP %.2f%n", p2.calculateRentalCost());
+        System.out.printf("Van PHP %.2f%n", p3.calculateRentalCost());
+        System.out.printf("Combined total: PHP %.2f", p1.calculateRentalCost() + p2.calculateRentalCost() + p3.calculateRentalCost());
     }
 }
 
