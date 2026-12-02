@@ -1,0 +1,94 @@
+public class Main {
+    public static void main(String[] args) {
+        Car p1 = new Car("ABC-123", 3);
+        Motorcycle p2 = new Motorcycle("XYZ-789", 4);
+        Van p3 = new Van("LMN-456", 2);
+
+        System.out.printf("Car (%s) - %d days: %.2f%n", p1.getPlateNumber(), p1.getRentalDays(), p1.calculateRentalCost());
+        System.out.printf("Motorcycle (%s) - %d days: %.2f%n", p2.getPlateNumber(), p2.getRentalDays(), p2.calculateRentalCost());
+        System.out.printf("Van (%s) - %d days: %.2f%n", p3.getPlateNumber(), p3.getRentalDays(), p3.calculateRentalCost());
+    }
+}
+
+abstract class RentalVehicle {
+    private String plateNumber;
+    private int rentalDays;
+
+    public RentalVehicle(String plateNumber, int rentalDays) {
+        validateRentalDays(rentalDays);
+        this.plateNumber = plateNumber;
+        this.rentalDays = rentalDays;
+    }
+
+    public String getPlateNumber() {
+        return plateNumber;
+    }
+
+    public int getRentalDays() {
+        return rentalDays;
+    }
+
+    public void validateRentalDays(int rentalDays) {
+        if (rentalDays < 1) {
+            throw new IllegalArgumentException("Rental day must be at least one day");
+        }
+    }
+
+    public abstract double calculateRentalCost();
+}
+
+class Car extends RentalVehicle {
+    private double carCharge = 1500.00;
+
+    public Car(String plateNumber, int rentalDays) {
+        super(plateNumber, rentalDays);
+    }
+
+    public double getCarCharge() {
+        return carCharge;
+    }
+
+    @Override
+    public double calculateRentalCost() {
+        return carCharge * getRentalDays();
+    }
+}
+
+class Motorcycle extends RentalVehicle {
+    private double motorCharge = 600.00;
+
+    public Motorcycle(String plateNumber, int rentalDays) {
+        super(plateNumber, rentalDays);
+    }
+
+    public double getMotorCharge() {
+        return motorCharge;
+    }
+
+    @Override
+    public double calculateRentalCost() {
+        double total = motorCharge * getRentalDays();
+        if (getRentalDays() >= 3) {
+            double disc = total * 0.10;
+            return total - disc;
+        }
+        return total;
+    }
+}
+
+class Van extends RentalVehicle {
+    private double vanCharge = 2000.00;
+
+    public Van(String plateNumber, int rentalDays) {
+        super(plateNumber, rentalDays);
+    }
+
+    public double getVanCharge() {
+        return vanCharge;
+    }
+
+    @Override
+    public double calculateRentalCost() {
+        return (vanCharge * getRentalDays()) + 500;
+    }
+}
