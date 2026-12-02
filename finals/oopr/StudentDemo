@@ -1,0 +1,80 @@
+public class StudentDemo {
+    public static void main(String[] args) {
+        LectureStudent stu1 = new LectureStudent("S101", "Mia", 80, 90);
+        LabStudent stu2 = new LabStudent("S102", "Leo", 85, 95);
+
+        System.out.printf("%s | %s | %.2f (quiz %.0f, exam %.0f)%n", 
+            stu1.getStudentId(), stu1.getName(), stu1.calculateGrade(), stu1.getQuizScore(), stu1.getExamScore());
+            
+        System.out.printf("%s | %s | %.2f (activity %.0f, practical %.0f)%n", 
+            stu2.getStudentId(), stu2.getName(), stu2.calculateGrade(), stu2.getActivityScore(), stu2.getPracticalScore());
+    }
+}
+
+abstract class Student {
+    private String studentId;
+    private String name;
+
+    public Student(String studentId, String name) {
+        this.studentId = studentId;
+        this.name = name;
+    }
+
+    public String getStudentId() {
+        return studentId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public abstract double calculateGrade();
+}
+
+class LectureStudent extends Student {
+    private double quizScore;
+    private double examScore;
+
+    public LectureStudent(String studentId, String name, double quizScore, double examScore) {
+        super(studentId, name);
+        this.quizScore = quizScore;
+        this.examScore = examScore;
+    }
+
+    public double getQuizScore() {
+        return quizScore;
+    }
+
+    public double getExamScore() {
+        return examScore;
+    }
+
+    @Override
+    public double calculateGrade() {
+        return (quizScore * 0.4) + (examScore * 0.6);
+    }
+}
+
+class LabStudent extends Student {
+    private double activityScore;
+    private double practicalScore;
+
+    public LabStudent(String studentId, String name, double activityScore, double practicalScore) {
+        super(studentId, name);
+        this.activityScore = activityScore;
+        this.practicalScore = practicalScore;
+    }
+
+    public double getActivityScore() {
+        return activityScore;
+    }
+
+    public double getPracticalScore() {
+        return practicalScore;
+    }
+
+    @Override
+    public double calculateGrade() {
+        return (activityScore * 0.5) + (practicalScore * 0.5);
+    }
+}
